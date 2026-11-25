@@ -27,6 +27,11 @@ const vmManagerHOC = function (WrappedComponent) {
     class VMManager extends React.Component {
         constructor (props) {
             super(props);
+            // Declare the GUI field capability before project/URL extensions
+            // can initialize and inspect the runtime.
+            if (props.vm && props.vm.runtime) {
+                props.vm.runtime.irobotRootMotionPickerSupported = true;
+            }
             bindAll(this, [
                 'loadProject',
                 'loadExtensionsFromURL'

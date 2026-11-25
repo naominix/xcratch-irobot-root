@@ -474,6 +474,48 @@ const registerRootMotionField = (ScratchBlocks, name, implementation, getLocale 
     return true;
 };
 
+/**
+ * Register an extension field using either VM or runtime event payload shape.
+ * The VM forwards the name and implementation as separate arguments, while
+ * Runtime emits them as one object ({name, implementation}).
+ * @param {object} ScratchBlocks - ScratchBlocks namespace.
+ * @param {object|string} eventOrName - Runtime event payload or VM field name.
+ * @param {?object} legacyImplementation - VM event's second argument.
+ * @param {?function():string} getLocale - Current GUI locale getter.
+ * @returns {boolean} Whether a Root motion field was registered.
+ */
+const registerRootMotionFieldFromEvent = (ScratchBlocks, eventOrName, legacyImplementation, getLocale = null) => {
+    const event = typeof eventOrName === 'object' && eventOrName !== null ? eventOrName : null;
+    const name = event ? event.name : eventOrName;
+    const implementation = event ? event.implementation : legacyImplementation;
+    return registerRootMotionField(ScratchBlocks, name, implementation, getLocale);
+};
+
+/**
+ * Register Root picker fields already loaded before the Blocks container mounted.
+ * This can happen when a project or an extension URL loads before the workspace.
+ * @param {object} ScratchBlocks - ScratchBlocks namespace.
+ * @param {object} runtime - Scratch VM runtime.
+ * @param {?function():string} getLocale - Current GUI locale getter.
+ * @returns {number} Number of fields registered.
+ */
+const registerLoadedRootMotionFields = (ScratchBlocks, runtime, getLocale = null) => {
+    const categories = runtime && Array.isArray(runtime._blockInfo) ? runtime._blockInfo : [];
+    return categories.reduce((registered, category) => {
+        const fields = category.customFieldTypes || {};
+        return Object.keys(fields).reduce((count, fieldTypeName) => {
+            const field = fields[fieldTypeName];
+            const name = `field_${field.extendedName}`;
+            return registerRootMotionField(
+                ScratchBlocks,
+                name,
+                field.fieldImplementation,
+                getLocale
+            ) ? count + 1 : count;
+        }, registered);
+    }, 0);
+};
+
 export {
     clamp,
     createRootMotionFieldImplementation,
@@ -481,7 +523,9 @@ export {
     localizedText,
     normalizeDirectValue,
     quantize,
+    registerLoadedRootMotionFields,
     registerRootMotionField,
+    registerRootMotionFieldFromEvent,
     rootMotionLanguage,
     valueFromAnglePosition,
     valueFromLinearPosition

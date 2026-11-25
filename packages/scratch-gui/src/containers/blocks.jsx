@@ -11,7 +11,7 @@ import {initializeBlocksToImage} from '../lib/blocks-to-image';
 import {initializeEditValueInEditor} from '../lib/edit-value-in-editor';
 import {initializeListEditor} from '../lib/list-editor';
 import {initializeReportBubbleCopy} from '../lib/report-bubble-copy';
-import {registerRootMotionField} from '../lib/root-motion-field';
+import {registerLoadedRootMotionFields, registerRootMotionFieldFromEvent} from '../lib/root-motion-field';
 
 import analytics from '../lib/analytics';
 import log from '../lib/log.js';
@@ -120,6 +120,15 @@ class Blocks extends React.Component {
         this.ScratchBlocks.prompt = this.handlePromptStart;
         this.ScratchBlocks.statusButtonCallback = this.handleConnectionModalStart;
         this.ScratchBlocks.recordSoundCallback = this.handleOpenSoundRecorder;
+
+        // A project can load its extensions before this workspace mounts. In
+        // that case EXTENSION_FIELD_ADDED has already fired, so replay the
+        // loaded Root renderers before ScratchBlocks creates the toolbox.
+        registerLoadedRootMotionFields(this.ScratchBlocks, this.props.vm.runtime, () => (
+            this.ScratchBlocks.ScratchMsgs.currentLocale_ ||
+            this.props.vm.getLocale() ||
+            this.props.locale
+        ));
 
         this.ScratchBlocks.FieldColourSlider.activateEyedropper_ = this.props.onActivateColorPicker;
         this.ScratchBlocks.Procedures.externalProcedureDefCallback = this.props.onActivateCustomProcedures;
@@ -538,8 +547,8 @@ class Blocks extends React.Component {
             this.props.updateToolboxState(toolboxXML);
         }
     }
-    handleExtensionFieldAdded (fieldName, implementation) {
-        registerRootMotionField(this.ScratchBlocks, fieldName, implementation, () => (
+    handleExtensionFieldAdded (eventOrName, legacyImplementation) {
+        registerRootMotionFieldFromEvent(this.ScratchBlocks, eventOrName, legacyImplementation, () => (
             this.ScratchBlocks.ScratchMsgs.currentLocale_ ||
             this.props.vm.getLocale() ||
             this.props.locale

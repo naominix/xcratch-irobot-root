@@ -51,6 +51,7 @@ describe('VMManagerHOC', () => {
         expect(vm.setCompatibilityMode.mock.calls.length).toBe(1);
         expect(vm.setLocale.mock.calls.length).toBe(1);
         expect(vm.initialized).toBe(true);
+        expect(vm.runtime.irobotRootMotionPickerSupported).toBe(true);
 
         // But vm should not be started automatically
         expect(vm.start).not.toHaveBeenCalled();

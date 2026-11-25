@@ -3,7 +3,9 @@ import {
     localizedText,
     normalizeDirectValue,
     quantize,
+    registerLoadedRootMotionFields,
     registerRootMotionField,
+    registerRootMotionFieldFromEvent,
     valueFromAnglePosition,
     valueFromLinearPosition
 } from '../../../src/lib/root-motion-field';
@@ -39,10 +41,58 @@ describe('Root motion picker', () => {
 
     test('registers only declarative Root motion picker fields', () => {
         const register = jest.fn();
-        const ScratchBlocks = {Field: {register}};
+        const ScratchBlocks = {Field: {register}, FieldNumber: function FieldNumber () {}};
 
         expect(registerRootMotionField(ScratchBlocks, 'field_other', {type: 'other'})).toBe(false);
         expect(register).not.toHaveBeenCalled();
+    });
+
+    test('registers runtime object payloads and VM two-argument field events', () => {
+        const register = jest.fn();
+        const ScratchBlocks = {Field: {register}, FieldNumber: function FieldNumber () {}};
+        const implementation = {type: 'root-motion-picker', mode: 'distance', min: 0, max: 100};
+
+        expect(registerRootMotionFieldFromEvent(ScratchBlocks, {
+            name: 'field_irobotRoot_root-distance',
+            implementation
+        })).toBe(true);
+        expect(register).toHaveBeenCalledWith(
+            'field_irobotRoot_root-distance',
+            expect.any(Function)
+        );
+
+        expect(registerRootMotionFieldFromEvent(
+            ScratchBlocks,
+            'field_irobotRoot_root-distance',
+            implementation
+        )).toBe(true);
+        expect(register).toHaveBeenCalledTimes(2);
+    });
+
+    test('restores pickers when extension-field events fired before the workspace mounted', () => {
+        const register = jest.fn();
+        const ScratchBlocks = {Field: {register}, FieldNumber: function FieldNumber () {}};
+        const runtime = {
+            _blockInfo: [{
+                id: 'irobotRoot',
+                customFieldTypes: {
+                    'root-motor-left': {
+                        extendedName: 'irobotRoot_root-motor-left',
+                        fieldImplementation: {type: 'root-motion-picker', mode: 'motor'}
+                    },
+                    'other-field': {
+                        extendedName: 'irobotRoot_other-field',
+                        fieldImplementation: {type: 'other'}
+                    }
+                }
+            }]
+        };
+
+        expect(registerLoadedRootMotionFields(ScratchBlocks, runtime)).toBe(1);
+        expect(register).toHaveBeenCalledWith(
+            'field_irobotRoot_root-motor-left',
+            expect.any(Function)
+        );
     });
 
     test('opens a registered picker with precise input, keypad and current locale', () => {
