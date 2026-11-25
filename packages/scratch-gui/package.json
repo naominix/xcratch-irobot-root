@@ -42,7 +42,9 @@
   "scripts": {
     "prebuild": "node ./scripts/makePWAAssetsManifest.js",
     "preload:mirror": "node scripts/preload-mirror.mjs",
+    "preload:root": "node scripts/prepare-root-preload.mjs",
     "build": "npm run clean && npm run build:dev && npm run build:dist && npm run build:dist-standalone",
+    "postbuild": "npm run preload:root",
     "build:dev": "BUILD_TYPE=dev webpack",
     "build:dist": "cross-env NODE_ENV=production BUILD_TYPE=dist webpack",
     "build:dist-standalone": "cross-env NODE_ENV=production BUILD_TYPE=dist-standalone webpack",
