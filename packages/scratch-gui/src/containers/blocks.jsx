@@ -11,6 +11,7 @@ import {initializeBlocksToImage} from '../lib/blocks-to-image';
 import {initializeEditValueInEditor} from '../lib/edit-value-in-editor';
 import {initializeListEditor} from '../lib/list-editor';
 import {initializeReportBubbleCopy} from '../lib/report-bubble-copy';
+import {registerRootMotionField} from '../lib/root-motion-field';
 
 import analytics from '../lib/analytics';
 import log from '../lib/log.js';
@@ -60,6 +61,12 @@ const DroppableBlocks = DropAreaHOC([
 class Blocks extends React.Component {
     constructor (props) {
         super(props);
+        // Extensions cannot know whether their custom field renderer exists in
+        // the GUI. Advertise the Root motion picker explicitly so the Root
+        // extension can otherwise fall back to standard Scratch number fields.
+        if (props.vm && props.vm.runtime) {
+            props.vm.runtime.irobotRootMotionPickerSupported = true;
+        }
         this.ScratchBlocks = VMScratchBlocks(props.vm, false);
         bindAll(this, [
             'attachVM',
@@ -87,6 +94,7 @@ class Blocks extends React.Component {
             'onBlockGlowOff',
             'handleMonitorsUpdate',
             'handleExtensionAdded',
+            'handleExtensionFieldAdded',
             'handleBlocksInfoUpdate',
             'onTargetsUpdate',
             'onVisualReport',
@@ -321,6 +329,7 @@ class Blocks extends React.Component {
         this.props.vm.addListener('targetsUpdate', this.onTargetsUpdate);
         this.props.vm.addListener('MONITORS_UPDATE', this.handleMonitorsUpdate);
         this.props.vm.addListener('EXTENSION_ADDED', this.handleExtensionAdded);
+        this.props.vm.addListener('EXTENSION_FIELD_ADDED', this.handleExtensionFieldAdded);
         this.props.vm.addListener('BLOCKSINFO_UPDATE', this.handleBlocksInfoUpdate);
         this.props.vm.addListener('PERIPHERAL_CONNECTED', this.handleStatusButtonUpdate);
         this.props.vm.addListener('PERIPHERAL_DISCONNECTED', this.handleStatusButtonUpdate);
@@ -335,6 +344,7 @@ class Blocks extends React.Component {
         this.props.vm.removeListener('targetsUpdate', this.onTargetsUpdate);
         this.props.vm.removeListener('MONITORS_UPDATE', this.handleMonitorsUpdate);
         this.props.vm.removeListener('EXTENSION_ADDED', this.handleExtensionAdded);
+        this.props.vm.removeListener('EXTENSION_FIELD_ADDED', this.handleExtensionFieldAdded);
         this.props.vm.removeListener('BLOCKSINFO_UPDATE', this.handleBlocksInfoUpdate);
         this.props.vm.removeListener('PERIPHERAL_CONNECTED', this.handleStatusButtonUpdate);
         this.props.vm.removeListener('PERIPHERAL_DISCONNECTED', this.handleStatusButtonUpdate);
@@ -527,6 +537,13 @@ class Blocks extends React.Component {
         if (toolboxXML) {
             this.props.updateToolboxState(toolboxXML);
         }
+    }
+    handleExtensionFieldAdded (fieldName, implementation) {
+        registerRootMotionField(this.ScratchBlocks, fieldName, implementation, () => (
+            this.ScratchBlocks.ScratchMsgs.currentLocale_ ||
+            this.props.vm.getLocale() ||
+            this.props.locale
+        ));
     }
     handleBlocksInfoUpdate (categoryInfo) {
         // @todo Later we should replace this to avoid all the warnings from redefining blocks.
