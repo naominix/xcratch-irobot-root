@@ -209,7 +209,8 @@ const drawGraphic = (svg, value, options) => {
 
 const rootMotionLanguage = options => {
     const configuredLocale = options && typeof options.getLocale === 'function' ? options.getLocale() : null;
-    const locale = String(configuredLocale || document.documentElement.lang || navigator.language || 'en').toLowerCase();
+    const locale = String(configuredLocale || document.documentElement.lang || navigator.language || 'en')
+        .toLowerCase();
     if (locale === 'ja-hira' || locale.startsWith('ja-hira-')) return 'ja-Hira';
     return locale.startsWith('ja') ? 'ja' : 'en';
 };
@@ -485,4 +486,3 @@ export {
     valueFromAnglePosition,
     valueFromLinearPosition
 };
-

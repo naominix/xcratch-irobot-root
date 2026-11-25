@@ -39,6 +39,8 @@ for (const record of manifest.extensions) {
     ];
     if (name === 'irobotRoot.mjs') {
         record.aliases.push('https://naominix.github.io/xcx-irobot-root/irobotRoot.mjs');
+        // Early distributed examples used this URL, which is no longer served.
+        record.aliases.push('https://naominix.github.io/xcx-irobot-root/dist/irobotRoot.mjs');
     }
     manifest.files.push(`../static/preloaded-extensions/${name}`);
 }

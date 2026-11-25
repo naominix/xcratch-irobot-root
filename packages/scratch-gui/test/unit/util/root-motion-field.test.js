@@ -48,17 +48,25 @@ describe('Root motion picker', () => {
     test('opens a registered picker with precise input, keypad and current locale', () => {
         const content = document.createElement('div');
         const register = jest.fn();
-        const FieldNumber = function (value) { this.value_ = String(value); };
+        const FieldNumber = function (value) {
+            this.value_ = String(value);
+        };
         FieldNumber.prototype.showEditor_ = jest.fn();
-        FieldNumber.prototype.getValue = function () { return this.value_; };
-        FieldNumber.prototype.setValue = function (value) { this.value_ = value; };
+        FieldNumber.prototype.getValue = function () {
+            return this.value_;
+        };
+        FieldNumber.prototype.setValue = function (value) {
+            this.value_ = value;
+        };
         const ScratchBlocks = {
             Field: {register},
             FieldNumber,
             FieldTextInput: {htmlInput_: document.createElement('input')},
             DropDownDiv: {
                 hideWithoutAnimation: jest.fn(),
-                clearContent: () => { content.innerHTML = ''; },
+                clearContent: () => {
+                    content.innerHTML = '';
+                },
                 getContentDiv: () => content,
                 setColour: jest.fn(),
                 setCategory: jest.fn(),
@@ -67,8 +75,12 @@ describe('Root motion picker', () => {
         };
         let locale = 'ja';
         expect(registerRootMotionField(ScratchBlocks, 'root-distance', {
-            type: 'root-motion-picker', mode: 'distance', min: -500, max: 500, step: 10,
-            labels: {en: 'Travel distance', ja: '移動する距離', 'ja-Hira': 'すすむきょり'}
+            type: 'root-motion-picker',
+            mode: 'distance',
+            min: -500,
+            max: 500,
+            step: 10,
+            labels: {'en': 'Travel distance', 'ja': '移動する距離', 'ja-Hira': 'すすむきょり'}
         }, () => locale)).toBe(true);
         const Field = register.mock.calls[0][1];
         const field = new Field(100);
@@ -98,7 +110,7 @@ describe('Root motion picker', () => {
         document.documentElement.lang = 'ja-Hira';
         try {
             expect(localizedLabel({
-                labels: {en: 'Turn angle', ja: '回転する角度', 'ja-Hira': 'まわるかくど'}
+                labels: {'en': 'Turn angle', 'ja': '回転する角度', 'ja-Hira': 'まわるかくど'}
             })).toBe('まわるかくど');
             expect(localizedText('Done', '完了', 'かんりょう')).toBe('かんりょう');
         } finally {
@@ -112,7 +124,7 @@ describe('Root motion picker', () => {
         let locale = 'en';
         const options = {
             getLocale: () => locale,
-            labels: {en: 'Travel distance', ja: '移動する距離', 'ja-Hira': 'すすむきょり'}
+            labels: {'en': 'Travel distance', 'ja': '移動する距離', 'ja-Hira': 'すすむきょり'}
         };
         try {
             expect(localizedLabel(options)).toBe('Travel distance');
@@ -130,7 +142,7 @@ describe('Root motion picker', () => {
         let scratchBlocksLocale = 'ja';
         const options = {
             getLocale: () => scratchBlocksLocale,
-            labels: {en: 'Travel distance', ja: '移動する距離', 'ja-Hira': 'すすむきょり'}
+            labels: {'en': 'Travel distance', 'ja': '移動する距離', 'ja-Hira': 'すすむきょり'}
         };
 
         expect(localizedLabel(options)).toBe('移動する距離');
@@ -140,4 +152,3 @@ describe('Root motion picker', () => {
         expect(localizedLabel(options)).toBe('すすむきょり');
     });
 });
-
