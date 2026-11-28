@@ -1,0 +1,7 @@
+# Isolated iPad/Scrub validation site for this feature branch.
+# Do not use the production root-xcratch-single worker name here.
+name = "root-xcratch-next"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./packages/scratch-gui/build"

@@ -49,7 +49,91 @@ import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 import faceSensingIconURL from './faceSensing/faceSensing.png';
 import faceSensingInsetIconURL from './faceSensing/faceSensing-small.svg';
 
+import posenet2scratchIconURL from './posenet2scratch/posenet2scratch.png';
+import posenet2scratchInsetIconURL from './posenet2scratch/posenet2scratch-small.png';
+import tm2scratchIconURL from './tm2scratch/tm2scratch.png';
+import tm2scratchInsetIconURL from './tm2scratch/tm2scratch-small.png';
+import tmpose2scratchIconURL from './tmpose2scratch/tmpose2scratch.png';
+import tmpose2scratchInsetIconURL from './tmpose2scratch/tmpose2scratch-small.png';
+import scratch2maqueenIconURL from './scratch2maqueen/scratch2maqueen.png';
+import scratch2maqueenInsetIconURL from './scratch2maqueen/scratch2maqueen-small.png';
+import speech2scratchIconURL from './speech2scratch/speech2scratch.png';
+import speech2scratchInsetIconURL from './speech2scratch/speech2scratch-small.png';
+import numberbankIconURL from './numberbank/numberbank.svg';
+import numberbankInsetIconURL from './numberbank/numberbank-small.svg';
+
+const numberbankExtensionURL = 'https://con3code.github.io/xcx-numberbank/dist/numberbank.mjs';
+
 const extensions = [
+    {
+        name: 'NumberBank',
+        extensionId: 'numberbank',
+        collaborator: 'con3.com',
+        iconURL: numberbankIconURL,
+        insetIconURL: numberbankInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Use cloud-based NumberBank cards in your projects."
+                description="Description for the NumberBank extension"
+                id="gui.extension.numberbank.description"
+            />
+        ),
+        tags: ['data', 'math', 'cloud'],
+        featured: true,
+        internetConnectionRequired: true,
+        extensionURL: numberbankExtensionURL,
+        translationMap: {
+            ja: {'gui.extension.numberbank.description': 'クラウド上のNumberBankカードを作品で使います。'},
+            'ja-Hira': {'gui.extension.numberbank.description': 'クラウドのNumberBankカードをつかいます。'}
+        },
+        helpLink: 'https://con3.com/sc2scratch/'
+    },
+    {
+        name: 'Scratch2Maqueen',
+        extensionId: 'scratch2maqueen',
+        collaborator: 'champierre',
+        iconURL: scratch2maqueenIconURL,
+        insetIconURL: scratch2maqueenInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Control DFRobot Maqueen with a micro:bit. Maqueen Lite V5 support is not yet verified."
+                description="Description for the Scratch2Maqueen extension"
+                id="gui.extension.scratch2maqueen.description"
+            />
+        ),
+        tags: ['device', 'hardware', 'maqueen'],
+        featured: true,
+        bluetoothRequired: true,
+        launchPeripheralConnectionFlow: true,
+        useAutoScan: false,
+        translationMap: {
+            ja: {'gui.extension.scratch2maqueen.description': 'micro:bit搭載Maqueenを制御します。Lite V5は実機未検証です。'},
+            'ja-Hira': {'gui.extension.scratch2maqueen.description': 'Maqueenをうごかします。Lite V5はまだじっきでためしていません。'}
+        },
+        helpLink: 'https://github.com/champierre/scratch2maqueen/'
+    },
+    {
+        name: 'Speech2Scratch',
+        extensionId: 'speech2scratch',
+        collaborator: 'champierre',
+        iconURL: speech2scratchIconURL,
+        insetIconURL: speech2scratchInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Convert speech into text using the browser microphone."
+                description="Description for the Speech2Scratch extension"
+                id="gui.extension.speech2scratch.description"
+            />
+        ),
+        tags: ['sound', 'text', 'speech'],
+        featured: true,
+        internetConnectionRequired: true,
+        translationMap: {
+            ja: {'gui.extension.speech2scratch.description': 'ブラウザーのマイクで話した言葉を文字にします。'},
+            'ja-Hira': {'gui.extension.speech2scratch.description': 'マイクではなしたことばをもじにします。'}
+        },
+        helpLink: 'https://github.com/champierre/speech2scratch/'
+    },
     {
         name: (
             <FormattedMessage
@@ -133,6 +217,72 @@ const extensions = [
         ),
         tags: ['image', 'video', 'ai', 'ml', 'machine learning', `vision`],
         featured: true
+    },
+    {
+        name: 'PoseNet2Scratch',
+        extensionId: 'posenet2scratch',
+        collaborator: 'champierre',
+        iconURL: posenet2scratchIconURL,
+        insetIconURL: posenet2scratchInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Obtain the coordinates of each part of the body."
+                description="Description for the PoseNet2Scratch extension"
+                id="gui.extension.posenet2scratch.description"
+            />
+        ),
+        tags: ['image', 'ai', 'ml', 'machine learning', 'pose'],
+        featured: true,
+        internetConnectionRequired: true,
+        translationMap: {
+            ja: {'gui.extension.posenet2scratch.description': 'からだの各部分の位置を取得します。'},
+            'ja-Hira': {'gui.extension.posenet2scratch.description': 'からだのかくぶぶんのいちをしらべます。'}
+        },
+        helpLink: 'https://github.com/champierre/posenet2scratch/'
+    },
+    {
+        name: 'TM2Scratch',
+        extensionId: 'tm2scratch',
+        collaborator: 'Tsukurusha, YengawaLab and Google',
+        iconURL: tm2scratchIconURL,
+        insetIconURL: tm2scratchInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Recognize images and sounds with your own model. Do not use together with TMPose2Scratch."
+                description="Description for the TM2Scratch extension"
+                id="gui.extension.tm2scratch.description"
+            />
+        ),
+        tags: ['image', 'sound', 'ai', 'ml', 'machine learning'],
+        featured: true,
+        internetConnectionRequired: true,
+        translationMap: {
+            ja: {'gui.extension.tm2scratch.description': '学習した画像・音声を認識します。TMPose2Scratchとは同時に使えません。'},
+            'ja-Hira': {'gui.extension.tm2scratch.description': 'まなんだがぞう・おんせいをにんしきします。TMPose2Scratchとはどうじにつかえません。'}
+        },
+        helpLink: 'https://github.com/champierre/tm2scratch/'
+    },
+    {
+        name: 'TMPose2Scratch',
+        extensionId: 'tmpose2scratch',
+        collaborator: 'Tsukurusha, YengawaLab and Google',
+        iconURL: tmpose2scratchIconURL,
+        insetIconURL: tmpose2scratchInsetIconURL,
+        description: (
+            <FormattedMessage
+                defaultMessage="Recognize poses with your own model. Do not use together with TM2Scratch."
+                description="Description for the TMPose2Scratch extension"
+                id="gui.extension.tmpose2scratch.description"
+            />
+        ),
+        tags: ['image', 'ai', 'ml', 'machine learning', 'pose'],
+        featured: true,
+        internetConnectionRequired: true,
+        translationMap: {
+            ja: {'gui.extension.tmpose2scratch.description': '学習したポーズを認識します。TM2Scratchとは同時に使えません。'},
+            'ja-Hira': {'gui.extension.tmpose2scratch.description': 'まなんだポーズをにんしきします。TM2Scratchとはどうじにつかえません。'}
+        },
+        helpLink: 'https://github.com/champierre/tmpose2scratch/'
     },
     {
         name: (
