@@ -569,6 +569,9 @@ const serialize = function (runtime, targetId) {
         const extensionInfo = runtime._blockInfo.find(info => info.id === id);
         if (extensionInfo){
             extensionURLs.push([id, extensionInfo.extensionURL]);
+        } else if (runtime.unloadedExtensionURLs && runtime.unloadedExtensionURLs.has(id)) {
+            // The extension failed to load: keep the URL from the loaded project.
+            extensionURLs.push([id, runtime.unloadedExtensionURLs.get(id)]);
         }
     });
 

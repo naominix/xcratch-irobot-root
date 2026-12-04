@@ -237,6 +237,14 @@ class Runtime extends EventEmitter {
         this._blockInfo = [];
 
         /**
+         * URLs of extensions used by loaded projects or sprites which could not be loaded, by extension ID.
+         * Serialization writes them back, so that saving does not drop the URL of an extension which failed
+         * to load (for example while its server is down), and the project can load it again later.
+         * @type {Map.<string, string>}
+         */
+        this.unloadedExtensionURLs = new Map();
+
+        /**
          * Map to look up hat blocks' metadata.
          * Keys are opcode for hat, values are metadata objects.
          * @type {Object.<string, Object>}
