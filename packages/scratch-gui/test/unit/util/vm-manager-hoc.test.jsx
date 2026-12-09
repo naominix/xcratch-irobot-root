@@ -149,6 +149,7 @@ describe('VMManagerHOC', () => {
             <WrappedComponent
                 fontsLoaded
                 isLoadingWithId={false}
+                isStarted
                 store={store}
                 vm={vm}
                 onLoadedProject={mockedOnLoadedProject}
@@ -158,6 +159,7 @@ describe('VMManagerHOC', () => {
             <WrappedComponent
                 fontsLoaded
                 isLoadingWithId
+                isStarted
                 store={store}
                 vm={vm}
                 onLoadedProject={mockedOnLoadedProject}
@@ -178,6 +180,7 @@ describe('VMManagerHOC', () => {
         const {rerender} = render(
             <WrappedComponent
                 isLoadingWithId
+                isStarted
                 store={store}
                 vm={vm}
                 onLoadedProject={mockedOnLoadedProject}
@@ -186,6 +189,7 @@ describe('VMManagerHOC', () => {
         rerender(
             <WrappedComponent
                 isLoadingWithId
+                isStarted
                 store={store}
                 vm={vm}
                 onLoadedProject={mockedOnLoadedProject}
@@ -225,5 +229,85 @@ describe('VMManagerHOC', () => {
         expect(vm.loadProject).toHaveBeenCalledTimes(0);
         // delay needed since vm.loadProject is async
         setTimeout(() => expect(mockedOnLoadedProject).toHaveBeenCalledTimes(0), 1);
+    });
+
+    describe('with a ?project= URL', () => {
+        const projectUrl = 'https://example.com/project.sb3';
+        const urlData = new ArrayBuffer(8);
+        let originalFetch;
+        const loadWith = (rerender, Wrapped, projectId, projectData) => rerender(
+            <Wrapped
+                fontsLoaded
+                isLoadingWithId
+                isStarted
+                store={store}
+                vm={vm}
+                onLoadedProject={jest.fn()}
+                loadingState={LoadingState.LOADING_VM_WITH_ID}
+                projectId={projectId}
+                projectData={projectData}
+            />
+        );
+        const notLoading = Wrapped => (
+            <Wrapped
+                fontsLoaded
+                isLoadingWithId={false}
+                isStarted
+                store={store}
+                vm={vm}
+                onLoadedProject={jest.fn()}
+            />
+        );
+        const flush = () => new Promise(resolve => setTimeout(resolve, 0));
+
+        beforeEach(() => {
+            // Skip VM initialization, which fetches the preload manifest.
+            vm.initialized = true;
+            vm.loadProject = jest.fn(() => Promise.resolve());
+            originalFetch = global.fetch;
+            global.fetch = jest.fn(() => Promise.resolve({
+                ok: true,
+                arrayBuffer: () => Promise.resolve(urlData)
+            }));
+            window.history.replaceState(null, '', `/?project=${encodeURIComponent(projectUrl)}`);
+        });
+        afterEach(() => {
+            global.fetch = originalFetch;
+            window.history.replaceState(null, '', '/');
+        });
+
+        test('loads the URL project for the first load of the default project', async () => {
+            const Wrapped = vmManagerHOC(() => <div />);
+            const {rerender} = render(notLoading(Wrapped));
+            loadWith(rerender, Wrapped, '0', 'default');
+            await flush();
+            expect(global.fetch).toHaveBeenCalledWith(projectUrl);
+            expect(vm.loadProject).toHaveBeenLastCalledWith(urlData);
+        });
+
+        test('loads a project saved in the browser instead of the URL project', async () => {
+            const Wrapped = vmManagerHOC(() => <div />);
+            const {rerender} = render(notLoading(Wrapped));
+            loadWith(rerender, Wrapped, '123456', 'stored');
+            await flush();
+            expect(global.fetch).not.toHaveBeenCalled();
+            expect(vm.loadProject).toHaveBeenLastCalledWith('stored');
+        });
+
+        test('uses the URL project only once', async () => {
+            const Wrapped = vmManagerHOC(() => <div />);
+            const {rerender} = render(notLoading(Wrapped));
+            loadWith(rerender, Wrapped, '0', 'default');
+            await flush();
+            rerender(notLoading(Wrapped));
+            loadWith(rerender, Wrapped, '123456', 'stored');
+            await flush();
+            expect(vm.loadProject).toHaveBeenLastCalledWith('stored');
+            rerender(notLoading(Wrapped));
+            loadWith(rerender, Wrapped, '0', 'new');
+            await flush();
+            expect(global.fetch).toHaveBeenCalledTimes(1);
+            expect(vm.loadProject).toHaveBeenLastCalledWith('new');
+        });
     });
 });

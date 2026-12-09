@@ -361,3 +361,73 @@ test('do not serialize origin value if it is not present', t => {
             t.end();
         });
 });
+
+test('serialize keeps the URL of an extension which failed to load', t => {
+    const vm = new VirtualMachine();
+    // The extension can not be loaded (e.g. its server is down).
+    vm.extensionManager.loadExtensionURL = () => Promise.resolve();
+    const extensionURL = 'https://example.com/dist/map.mjs';
+    const project = {
+        targets: [
+            {
+                isStage: true,
+                name: 'Stage',
+                variables: {},
+                lists: {},
+                broadcasts: {},
+                blocks: {},
+                comments: {},
+                currentCostume: 0,
+                costumes: [],
+                sounds: [],
+                volume: 100,
+                layerOrder: 0
+            },
+            {
+                isStage: false,
+                name: 'Sprite1',
+                variables: {},
+                lists: {},
+                broadcasts: {},
+                blocks: {
+                    a: {
+                        opcode: 'map_setZoom',
+                        next: null,
+                        parent: null,
+                        inputs: {},
+                        fields: {},
+                        shadow: false,
+                        topLevel: true,
+                        x: 0,
+                        y: 0
+                    }
+                },
+                comments: {},
+                currentCostume: 0,
+                costumes: [],
+                sounds: [],
+                volume: 100,
+                layerOrder: 1,
+                visible: true,
+                x: 0,
+                y: 0,
+                size: 100,
+                direction: 90,
+                draggable: false,
+                rotationStyle: 'all around'
+            }
+        ],
+        monitors: [],
+        extensions: ['map'],
+        extensionURLs: [['map', extensionURL]],
+        meta: {semver: '3.0.0', vm: '0.0.0', agent: ''}
+    };
+    sb3.deserialize(project, vm.runtime)
+        .then(({targets, extensions}) => vm.installTargets(targets, extensions, true))
+        .then(() => {
+            const result = sb3.serialize(vm.runtime);
+            t.same(result.extensions, ['map']);
+            t.same(result.extensionURLs, [['map', extensionURL]]);
+            t.end();
+        });
+});

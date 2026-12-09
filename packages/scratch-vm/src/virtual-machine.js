@@ -542,6 +542,13 @@ class VirtualMachine extends EventEmitter {
         targets = targets.filter(target => !!target);
 
         return Promise.all(extensionPromises).then(() => {
+            // Keep the URLs of the extensions which failed to load, so that saving does not drop them.
+            extensions.extensionIDs.forEach(extensionID => {
+                const extensionURL = extensions.extensionURLs.get(extensionID);
+                if (extensionURL && !this.extensionManager.isExtensionLoaded(extensionID)) {
+                    this.runtime.unloadedExtensionURLs.set(extensionID, extensionURL);
+                }
+            });
             targets.forEach(target => {
                 this.runtime.addTarget(target);
                 (/** @type RenderedTarget */ target).updateAllDrawableProperties();
