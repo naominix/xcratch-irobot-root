@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       any-workspace: ${{ steps.filter.outputs.any-workspace }}
       packages: ${{ steps.filter.outputs.changes }}
@@ -60,7 +60,7 @@ jobs:
             packages/**/playground
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     if: ${{ needs.build.outputs.any-workspace == 'true' }}
     strategy:
@@ -87,7 +87,7 @@ jobs:
           package_name: ${{ matrix.package }}
 
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     # We don't want to give forks free reign to publish to our GitHub Pages, so run this job only if both:
     # - any workspace changed (otherwise there's no work to do)
@@ -142,7 +142,7 @@ jobs:
 
   results:
     name: Test Results
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: test
     if: ${{ !cancelled() }}
     steps:
