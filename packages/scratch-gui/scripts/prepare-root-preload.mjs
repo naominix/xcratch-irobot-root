@@ -23,14 +23,17 @@ if (manifest.extensions.length !== urls.length) {
 
 const legacyNames = new Map([
     ['https://microbit-more.github.io/dist/microbitMore.mjs', 'microbitMore.mjs'],
-    ['https://raw.githubusercontent.com/naominix/xcx-irobot-root/8696167/dist/irobotRoot.mjs', 'irobotRoot.mjs'],
     ['https://tfabworks.github.io/xcx-g2s/dist/g2s.mjs', 'g2s.mjs']
 ]);
+// Root is pinned to a commit in preload-rules.json; the pin changes without
+// changing the legacy URL that older projects use.
+const rootModuleURL = /^https:\/\/raw\.githubusercontent\.com\/naominix\/xcx-irobot-root\/[^/]+\/dist\/irobotRoot\.mjs$/;
 const legacyDir = path.join(editorDir, 'static/preloaded-extensions');
 await fs.mkdir(legacyDir, {recursive: true});
 for (const record of manifest.extensions) {
-    const name = legacyNames.get(record.url);
-    if (!name) throw new Error(`Unexpected preload URL: ${record.url}`);
+    const name = rootModuleURL.test(record.url) ? 'irobotRoot.mjs' : legacyNames.get(record.url);
+    // Extensions without a legacy URL still belong in the preload manifest.
+    if (!name) continue;
     const mirrorRelative = `../../preload/${record.module || record.entry}`;
     await fs.writeFile(path.join(legacyDir, name), `export * from ${JSON.stringify(mirrorRelative)};\n`);
     record.aliases = [
