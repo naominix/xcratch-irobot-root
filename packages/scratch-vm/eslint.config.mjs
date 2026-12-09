@@ -8,6 +8,7 @@ export default eslintConfigScratch.defineConfig(
         files: ['src/**/*.{,c,m}js'],
         extends: [eslintConfigScratch.legacy.es6],
         languageOptions: {
+            ecmaVersion: 2020,
             globals: globals.browser
         },
         rules: {

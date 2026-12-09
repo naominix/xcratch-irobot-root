@@ -61,6 +61,10 @@ jobs:
 
   test:
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      checks: write
+      contents: read
     needs: build
     if: ${{ needs.build.outputs.any-workspace == 'true' }}
     strategy:
@@ -88,6 +92,9 @@ jobs:
 
   preview:
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
     needs: build
     # We don't want to give forks free reign to publish to our GitHub Pages, so run this job only if both:
     # - any workspace changed (otherwise there's no work to do)
