@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+/* global __dirname, process */
 const {readdirSync} = require('fs');
 const path = require('path');
 const {spawnSync} = require('child_process');

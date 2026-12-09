@@ -132,6 +132,7 @@ export default eslintConfigScratch.defineConfig(
     globalIgnores([
         'build/**/*',
         'dist/**/*',
-        'node_modules/**/*'
+        'node_modules/**/*',
+        'static/vendor/**/*'
     ])
 );
