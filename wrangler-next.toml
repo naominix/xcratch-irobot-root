@@ -1,0 +1,5 @@
+name = "root-xcratch-next"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./packages/scratch-gui/build"

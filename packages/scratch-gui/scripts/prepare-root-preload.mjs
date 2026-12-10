@@ -38,7 +38,8 @@ for (const record of manifest.extensions) {
     await fs.writeFile(path.join(legacyDir, name), `export * from ${JSON.stringify(mirrorRelative)};\n`);
     record.aliases = [
         `https://naominix.github.io/xcratch-irobot-root/editor/static/preloaded-extensions/${name}`,
-        `https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/${name}`
+        `https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/${name}`,
+        `https://root-xcratch-next.irobotroot.workers.dev/static/preloaded-extensions/${name}`
     ];
     if (name === 'irobotRoot.mjs') {
         record.aliases.push('https://naominix.github.io/xcx-irobot-root/irobotRoot.mjs');
