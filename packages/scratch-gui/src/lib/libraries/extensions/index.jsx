@@ -91,12 +91,12 @@ const extensions = [
     {
         name: 'Scratch2Maqueen',
         extensionId: 'scratch2maqueen',
-        collaborator: 'champierre',
+        collaborator: 'champierre, naominix',
         iconURL: scratch2maqueenIconURL,
         insetIconURL: scratch2maqueenInsetIconURL,
         description: (
             <FormattedMessage
-                defaultMessage="Control DFRobot Maqueen with a micro:bit. Maqueen Lite V5 support is not yet verified."
+                defaultMessage="Control Maqueen with a micro:bit, including Maqueen Lite V5."
                 description="Description for the Scratch2Maqueen extension"
                 id="gui.extension.scratch2maqueen.description"
             />
@@ -107,10 +107,10 @@ const extensions = [
         launchPeripheralConnectionFlow: true,
         useAutoScan: false,
         translationMap: {
-            ja: {'gui.extension.scratch2maqueen.description': 'micro:bit搭載Maqueenを制御します。Lite V5は実機未検証です。'},
-            'ja-Hira': {'gui.extension.scratch2maqueen.description': 'Maqueenをうごかします。Lite V5はまだじっきでためしていません。'}
+            ja: {'gui.extension.scratch2maqueen.description': 'micro:bit搭載Maqueenを制御します。Maqueen Lite V5にも対応しています。'},
+            'ja-Hira': {'gui.extension.scratch2maqueen.description': 'Maqueenをうごかします。Lite V5にもたいおうしています。'}
         },
-        helpLink: 'https://github.com/champierre/scratch2maqueen/'
+        helpLink: 'https://github.com/naominix/scratch2maqueen/'
     },
     {
         name: 'Speech2Scratch',
