@@ -31,7 +31,9 @@ const rootModuleURL = /^https:\/\/raw\.githubusercontent\.com\/naominix\/xcx-iro
 const legacyDir = path.join(editorDir, 'static/preloaded-extensions');
 await fs.mkdir(legacyDir, {recursive: true});
 for (const record of manifest.extensions) {
-    const name = rootModuleURL.test(record.url) ? 'irobotRoot.mjs' : legacyNames.get(record.url);
+    const isMicrobitMore = /^https:\/\/raw\.githubusercontent\.com\/microbit-more\/microbit-more\.github\.io\/[a-f0-9]{40}\/dist\/microbitMore\.mjs$/.test(record.url);
+    const name = isMicrobitMore ? 'microbitMore.mjs' :
+        rootModuleURL.test(record.url) ? 'irobotRoot.mjs' : legacyNames.get(record.url);
     // Extensions without a legacy URL still belong in the preload manifest.
     if (!name) continue;
     const mirrorRelative = `../../preload/${record.module || record.entry}`;
@@ -41,6 +43,7 @@ for (const record of manifest.extensions) {
         `https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/${name}`,
         `https://root-xcratch-next.irobotroot.workers.dev/static/preloaded-extensions/${name}`
     ];
+    if (isMicrobitMore) record.aliases.push('https://microbit-more.github.io/dist/microbitMore.mjs');
     if (name === 'irobotRoot.mjs') {
         record.aliases.push('https://naominix.github.io/xcx-irobot-root/irobotRoot.mjs');
         // Early distributed examples used this URL, which is no longer served.
