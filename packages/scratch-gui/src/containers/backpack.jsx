@@ -32,6 +32,8 @@ class Backpack extends React.Component {
             'getContents',
             'handleMouseEnter',
             'handleMouseLeave',
+            'trackTouch',
+            'resetTouch',
             'handleBlockDragEnd',
             'handleBlockDragUpdate',
             'handleMore'
@@ -55,10 +57,18 @@ class Backpack extends React.Component {
         }
     }
     componentDidMount () {
+        for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+            window.addEventListener(type, this.trackTouch, {capture: true, passive: true});
+        }
+        window.addEventListener('mousedown', this.resetTouch, true);
         this.props.vm.addListener('BLOCK_DRAG_END', this.handleBlockDragEnd);
         this.props.vm.addListener('BLOCK_DRAG_UPDATE', this.handleBlockDragUpdate);
     }
     componentWillUnmount () {
+        for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+            window.removeEventListener(type, this.trackTouch, true);
+        }
+        window.removeEventListener('mousedown', this.resetTouch, true);
         this.props.vm.removeListener('BLOCK_DRAG_END', this.handleBlockDragEnd);
         this.props.vm.removeListener('BLOCK_DRAG_UPDATE', this.handleBlockDragUpdate);
     }
@@ -178,9 +188,32 @@ class Backpack extends React.Component {
             });
         }
     }
+    resetTouch () {
+        this.touchDrop = null;
+    }
+    trackTouch (event) {
+        if (!this.dropList) return;
+        if (event.type === 'touchstart' && event.touches.length === 1) {
+            this.touchDrop = {inside: false};
+        }
+        const drop = this.touchDrop;
+        if (!drop) return;
+        if (event.type === 'touchcancel' || event.touches.length > 1) drop.cancelled = true;
+        const point = event.changedTouches[0];
+        const rect = this.dropList.getBoundingClientRect();
+        drop.inside = Boolean(!drop.cancelled && point &&
+            point.clientX >= rect.left && point.clientX < rect.right &&
+            point.clientY >= rect.top && point.clientY < rect.bottom);
+        if (this.state.blockDragOutsideWorkspace && this.state.blockDragOverBackpack !== drop.inside) {
+            this.setState({blockDragOverBackpack: drop.inside});
+        }
+    }
     handleBlockDragUpdate (isOutsideWorkspace) {
+        // VM sends false immediately before BLOCK_DRAG_END. Keep the release
+        // position independently of React state until that event arrives.
         this.setState({
-            blockDragOutsideWorkspace: isOutsideWorkspace
+            blockDragOutsideWorkspace: isOutsideWorkspace,
+            ...(this.touchDrop ? {blockDragOverBackpack: isOutsideWorkspace && this.touchDrop.inside} : {})
         });
     }
     handleMouseEnter () {
@@ -196,7 +229,9 @@ class Backpack extends React.Component {
         });
     }
     handleBlockDragEnd (blocks, topBlockId) {
-        if (this.state.blockDragOverBackpack) {
+        const over = this.touchDrop ? this.touchDrop.inside : this.state.blockDragOverBackpack;
+        this.resetTouch();
+        if (over && this.dropList) {
             this.handleDrop({
                 dragType: DragConstants.CODE,
                 payload: {
@@ -216,6 +251,9 @@ class Backpack extends React.Component {
     render () {
         return (
             <DroppableBackpack
+                componentRef={node => {
+                    this.dropList = node;
+                }}
                 blockDragOver={this.state.blockDragOverBackpack}
                 contents={this.state.contents}
                 error={this.state.error}
