@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "root-single",
+  "generatedAt": "2026-12-26T13:19:59.733Z",
+  "originTimeout": 5000,
+  "files": [
+    "files/con3code.github.io/xcx-numberbank/dist/numberbank.mjs",
+    "files/raw.githubusercontent.com/microbit-more/microbit-more.github.io/f9d1135da17e38159ce3a43de31adddb6ba21ca6/dist/microbitMore.mjs",
+    "files/raw.githubusercontent.com/naominix/xcx-irobot-root/869616753e9f0fca8cb5bd215a787ac04ade6dec/dist/irobotRoot.mjs",
+    "files/tfabworks.github.io/xcx-g2s/dist/g2s.mjs",
+    "../static/preloaded-extensions/microbitMore.mjs",
+    "../static/preloaded-extensions/irobotRoot.mjs",
+    "../static/preloaded-extensions/g2s.mjs"
+  ],
+  "extensions": [
+    {
+      "url": "https://raw.githubusercontent.com/microbit-more/microbit-more.github.io/f9d1135da17e38159ce3a43de31adddb6ba21ca6/dist/microbitMore.mjs",
+      "extensionURL": "https://raw.githubusercontent.com/microbit-more/microbit-more.github.io/f9d1135da17e38159ce3a43de31adddb6ba21ca6/dist/microbitMore.mjs",
+      "entry": "files/raw.githubusercontent.com/microbit-more/microbit-more.github.io/f9d1135da17e38159ce3a43de31adddb6ba21ca6/dist/microbitMore.mjs",
+      "module": "files/raw.githubusercontent.com/microbit-more/microbit-more.github.io/f9d1135da17e38159ce3a43de31adddb6ba21ca6/dist/microbitMore.mjs",
+      "aliases": [
+        "https://naominix.github.io/xcratch-irobot-root/editor/static/preloaded-extensions/microbitMore.mjs",
+        "https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/microbitMore.mjs",
+        "https://root-xcratch-next.irobotroot.workers.dev/static/preloaded-extensions/microbitMore.mjs",
+        "https://microbit-more.github.io/dist/microbitMore.mjs"
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/naominix/xcx-irobot-root/869616753e9f0fca8cb5bd215a787ac04ade6dec/dist/irobotRoot.mjs",
+      "extensionURL": "https://raw.githubusercontent.com/naominix/xcx-irobot-root/869616753e9f0fca8cb5bd215a787ac04ade6dec/dist/irobotRoot.mjs",
+      "entry": "files/raw.githubusercontent.com/naominix/xcx-irobot-root/869616753e9f0fca8cb5bd215a787ac04ade6dec/dist/irobotRoot.mjs",
+      "module": "files/raw.githubusercontent.com/naominix/xcx-irobot-root/869616753e9f0fca8cb5bd215a787ac04ade6dec/dist/irobotRoot.mjs",
+      "aliases": [
+        "https://naominix.github.io/xcratch-irobot-root/editor/static/preloaded-extensions/irobotRoot.mjs",
+        "https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/irobotRoot.mjs",
+        "https://root-xcratch-next.irobotroot.workers.dev/static/preloaded-extensions/irobotRoot.mjs",
+        "https://naominix.github.io/xcx-irobot-root/irobotRoot.mjs",
+        "https://naominix.github.io/xcx-irobot-root/dist/irobotRoot.mjs"
+      ]
+    },
+    {
+      "url": "https://tfabworks.github.io/xcx-g2s/dist/g2s.mjs",
+      "extensionURL": "https://tfabworks.github.io/xcx-g2s/dist/g2s.mjs",
+      "entry": "files/tfabworks.github.io/xcx-g2s/dist/g2s.mjs",
+      "module": "files/tfabworks.github.io/xcx-g2s/dist/g2s.mjs",
+      "aliases": [
+        "https://naominix.github.io/xcratch-irobot-root/editor/static/preloaded-extensions/g2s.mjs",
+        "https://root-xcratch-single.irobotroot.workers.dev/editor/static/preloaded-extensions/g2s.mjs",
+        "https://root-xcratch-next.irobotroot.workers.dev/static/preloaded-extensions/g2s.mjs"
+      ]
+    },
+    {
+      "url": "https://con3code.github.io/xcx-numberbank/dist/numberbank.mjs",
+      "extensionURL": "https://con3code.github.io/xcx-numberbank/dist/numberbank.mjs",
+      "entry": "files/con3code.github.io/xcx-numberbank/dist/numberbank.mjs",
+      "module": "files/con3code.github.io/xcx-numberbank/dist/numberbank.mjs"
+    }
+  ]
+}
